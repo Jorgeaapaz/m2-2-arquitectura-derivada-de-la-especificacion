@@ -34,6 +34,8 @@ No se detectó ninguna contradicción. Ninguna verificación quedó sin comproba
 
 ## 2 · Diagrama de componentes (vista lógica)
 
+![Hexagonal architecture derived for HotelReserva](./hexagonal-hotelreserva.jpg)
+
 ```
                                     ┌───────────────────────────┐
                                     │   CLIENTES                │
