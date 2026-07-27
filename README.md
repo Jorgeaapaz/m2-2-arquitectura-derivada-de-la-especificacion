@@ -558,6 +558,14 @@ Status: Accepted
 
 ---
 
+### 8.4 Derived Architecture
+
+The final hexagonal architecture shown below is not a starting template applied to HotelReserva — it is the *output* of the SDD + DDD process described throughout this repository: Spec-Driven Development supplied the non-negotiable inputs (the 38 constraints in `01-inventario-restricciones.md`, the formal contracts in §8.2, the state machine in §8.1) that determined *what* had to exist and *why* (e.g., an Anti-Corruption Layer around Stripe because of REG-005/006/007, not because ACL is fashionable), while Domain-Driven Design supplied the *shape* — the 7 bounded contexts and their relationships from `02-bounded-contexts.md` became the module boundaries, and each module was then internally structured as `domain/` → `application/` → `adapters/` (ADR-002) so that business rules stay isolated from delivery mechanisms and infrastructure. The diagram is the visual synthesis of `03-arquitectura.md` §2, §4 and §6: every hexagon is a bounded context traceable to the Context Map, and every port/adapter pair is traceable to a constraint and an ADR, not to a generic reference architecture.
+
+![Hexagonal architecture derived for HotelReserva](./hexagonal-hotelreserva.jpg)
+
+---
+
 ## 9 · Unit and Integration Tests
 
 **No aplica.** This repository contains no source code, therefore there is no unit or integration test suite, no `tests/` or `__tests__` directory, and no `package.json` testing dependencies to report — fabricating coverage percentages here would misrepresent the project.
